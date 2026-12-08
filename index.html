@@ -167,7 +167,7 @@ main:focus{outline:none}
 .spec{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:clamp(20px,4vw,60px);margin-top:clamp(30px,4vw,56px)}
 .canbox{position:relative;height:min(62vh,620px);aspect-ratio:1000/1960;justify-self:center}
 .canbox::before{content:"";position:absolute;left:50%;top:50%;width:160%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(160,255,120,.24),transparent 65%);filter:blur(20px);opacity:var(--glow,1)}
-.canbox img{position:relative;width:100%;height:100%;object-fit:contain;transform:translateY(calc(var(--cy,0)*1vh)) rotate(calc(var(--cr,0)*1deg)) scale(var(--cs,1));will-change:transform;-webkit-mask-image:radial-gradient(ellipse 62% 54% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 62% 54% at 50% 50%,#000 70%,transparent 100%)}
+.canbox img{position:relative;width:100%;height:100%;object-fit:contain;transform:translateY(calc(var(--cy,0)*1vh)) rotate(calc(var(--cr,0)*1deg)) scale(var(--cs,1));will-change:transform;filter:drop-shadow(0 40px 50px rgba(0,30,10,.55)) drop-shadow(0 0 40px rgba(255,255,255,.08))}
 .specs{display:grid;gap:clamp(30px,5vh,56px)}
 .specs.l{text-align:right}
 .st strong{display:block;font-size:clamp(36px,3.6vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1}
@@ -288,9 +288,10 @@ footer .legal{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 /* ---------- cenas presas (computador) ---------- */
 @media (min-width:834px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
   html.pin-on #lata{height:260vh}
-  html.pin-on #lata .pin{position:sticky;top:0;height:100vh;min-height:0;padding-top:clamp(70px,9vh,110px);padding-bottom:4vh}
+  html.pin-on #lata .pin{position:sticky;top:0;height:100vh;min-height:0;padding-top:calc(52px + 5vh);padding-bottom:3vh}
+  html.pin-on .canbox{height:min(58vh,600px)}
   html.pin-on #servir{height:320vh;padding:0}
-  html.pin-on #servir .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+  html.pin-on #servir .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:52px var(--pad) 0}
   html.pin-on .step{opacity:.3;transition:opacity .6s var(--ease)}
   html.pin-on .step.on{opacity:1}
   html.pin-on .step .sb{display:block}
@@ -387,7 +388,7 @@ html:not(.pin-on) .vis img:last-of-type{opacity:1;transform:none;filter:none}
         <div class="st" data-at=".40"><strong>330 ml</strong><span>Tamanho da lata</span></div>
         <div class="st" data-at=".50"><strong>2 cítricos</strong><span>Limão e lima</span></div>
       </div>
-      <div class="canbox" id="canbox"><img src="assets/lata.jpg" width="1000" height="1960" alt="Lata de Sprite LEMON-LIME de 330 ml, inclinada e coberta de gotas geladas"></div>
+      <div class="canbox" id="canbox"><img src="assets/lata-recorte.webp" width="1000" height="1960" alt="Lata de Sprite LEMON-LIME de 330 ml, inclinada e coberta de gotas geladas"></div>
       <div class="specs r">
         <div class="st" data-at=".45"><strong>Com gás</strong><span>Do primeiro ao último gole</span></div>
         <div class="st" data-at=".55"><strong>Gelada</strong><span>Gotas por toda a lata</span></div>
