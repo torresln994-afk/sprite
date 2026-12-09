@@ -81,15 +81,15 @@ main:focus{outline:none}
 .fx.done{transition-delay:0s}
 
 /* ---------- barra de navegação ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;transition:background .5s var(--ease),border-color .5s var(--ease);border-bottom:1px solid transparent}
-.nav.solid{background:rgba(6,74,32,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-color:var(--line)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;transition:background .5s var(--ease)}
+.nav.solid{background:rgba(6,74,32,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
 .nav .in{height:100%;padding:0 var(--pad);display:flex;align-items:center;gap:32px}
 .logo{font-size:21px;font-weight:700;letter-spacing:-.03em;margin-right:auto;display:flex;align-items:baseline;gap:8px}
 .logo small{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 .nav ul a{font-size:13px;color:var(--soft);transition:color .3s;position:relative;padding:16px 0}
 .nav ul a:hover,.nav ul a.on{color:var(--text)}
-.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--text);transform:scaleX(0);transition:transform .5s var(--ease-out)}
+.nav ul a::after{display:none}
 .nav ul a.on::after{transform:scaleX(1)}
 .nav .btn{min-height:28px;padding:4px 14px;font-size:12px}
 .burger{display:none;background:none;border:0;width:44px;height:44px;margin-right:-12px;cursor:pointer;position:relative}
@@ -98,9 +98,9 @@ main:focus{outline:none}
 .nav.open .burger span:nth-child(1){top:21.5px;transform:rotate(45deg)}
 .nav.open .burger span:nth-child(2){top:21.5px;transform:rotate(-45deg)}
 @media (max-width:833px){
-  .nav ul{position:fixed;top:52px;left:0;right:0;flex-direction:column;gap:0;padding:8px 22px 28px;background:rgba(6,74,32,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+  .nav ul{position:fixed;top:52px;left:0;right:0;flex-direction:column;gap:0;padding:8px 22px 28px;background:rgba(6,74,32,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
   .nav.open ul{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-  .nav ul a{display:block;font-size:24px;font-weight:600;color:var(--text);padding:12px 0;border-bottom:1px solid var(--line)}
+  .nav ul a{display:block;font-size:24px;font-weight:600;color:var(--text);padding:12px 0}
   .nav ul a::after{display:none}
   .nav.open{background:rgba(6,74,32,.96)}
   .burger{display:block}
@@ -181,7 +181,7 @@ main:focus{outline:none}
 }
 
 /* ---------- faixa que acelera com a rolagem (estilo ScrollVelocity) ---------- */
-.velo{padding:clamp(24px,3vw,40px) 0;overflow:hidden;border-block:1px solid var(--line);background:var(--bg-deep)}
+.velo{padding:clamp(24px,3vw,40px) 0;overflow:hidden;background:linear-gradient(180deg,rgba(4,60,26,0),rgba(4,60,26,.55) 30%,rgba(4,60,26,.55) 70%,rgba(4,60,26,0))}
 .velo .vr{display:flex;width:max-content;will-change:transform}
 .velo .vr span{font-size:clamp(56px,8.4vw,132px);font-weight:700;letter-spacing:-.04em;line-height:1.08;white-space:nowrap;padding-right:.4em}
 .velo .vr span i{font-style:normal;color:var(--green);padding:0 .3em;font-size:.6em;vertical-align:.2em}
@@ -237,7 +237,7 @@ main:focus{outline:none}
 .card .eyebrow{font-size:15px;color:var(--soft);margin-bottom:6px}
 .card h3{font-size:clamp(26px,2.4vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin:0;max-width:14ch}
 .gal-ui{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:14px var(--pad) 0}
-.gal-ui .bar{flex:0 1 160px;height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-right:auto}
+.gal-ui .bar{flex:1;visibility:hidden}
 .gal-ui .bar i{display:block;height:100%;background:var(--text);transform-origin:left;transform:scaleX(var(--g,.2));transition:transform .2s linear}
 .gal-ui button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:background .3s,opacity .3s}
 .gal-ui button:hover{background:rgba(0,0,0,.4)}
@@ -252,7 +252,7 @@ main:focus{outline:none}
 .step h3{font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:0}
 .step p{margin:8px 0 0;color:var(--muted);max-width:32ch}
 .step .m{display:none;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px;margin-top:18px}
-.step .sb{grid-column:2;height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:18px;display:none}
+.step .sb{display:none!important}
 .step .sb i{display:block;height:100%;background:var(--text);transform-origin:left;transform:scaleX(var(--sp,0))}
 .vis{position:relative;aspect-ratio:4/5;max-height:84vh;width:100%;justify-self:end;border-radius:28px;overflow:hidden;background:var(--tile)}
 .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);filter:blur(10px);transition:opacity 1s var(--ease),transform 1.6s var(--ease-out),filter 1s var(--ease)}
@@ -280,14 +280,14 @@ main:focus{outline:none}
 @keyframes grow{from{transform:scale(.84);border-radius:60px}to{transform:none;border-radius:32px}}
 
 /* ---------- rodapé ---------- */
-footer{padding:60px var(--pad) 40px;margin-top:clamp(40px,5vw,70px);border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+footer{padding:60px var(--pad) 40px;margin-top:clamp(40px,5vw,70px);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.16));font-size:12px;color:var(--muted);line-height:1.6}
 footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
 footer .logo{font-size:24px;color:var(--text);margin:0 0 10px}
 footer ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:0;padding:0}
 footer ul a{color:var(--soft);font-size:13px}
 footer ul a:hover{color:var(--text);text-decoration:underline}
 footer p{margin:0;max-width:60ch}
-footer .legal{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+footer .legal{margin-top:24px}
 
 /* ---------- peças flutuantes com profundidade ---------- */
 .float{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w) * 1.3);pointer-events:none;z-index:0;opacity:.95;transform:translate3d(0,calc(var(--p,0)*var(--sp,80)*1px),0) rotate(calc(var(--r0,0)*1deg + var(--p,0)*var(--rs,20)*1deg));filter:drop-shadow(0 30px 40px rgba(0,30,10,.45)) blur(var(--bl,0px));will-change:transform}
