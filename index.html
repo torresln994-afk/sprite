@@ -337,7 +337,7 @@ footer .legal{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 @media (min-width:834px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
   html.pin-on #lata{height:260vh}
   html.pin-on #lata .pin{position:sticky;top:0;height:100vh;min-height:0;padding-top:calc(52px + 5vh);padding-bottom:3vh}
-  html.pin-on .canbox{height:min(68vh,740px)}
+  html.pin-on .canbox{height:clamp(300px,calc(100vh - 300px),740px)}
   html.pin-on #servir{height:320vh;padding:0}
   html.pin-on #servir .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:52px var(--pad) 0}
   html.pin-on .step{opacity:.3;transition:opacity .6s var(--ease)}
