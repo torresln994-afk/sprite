@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprite LEMON-LIME · Site conceito</title>
-<meta name="description" content="Site conceito de portfólio para Sprite LEMON-LIME. Limão e lima, gelo em volta e gás por dentro. Lata de 330 ml.">
+<title>Sprite LEMON-LIME · Projeto de portfólio</title>
+<meta name="description" content="Projeto de portfólio: Sprite LEMON-LIME. Limão e lima, gelo em volta e gás por dentro. Lata de 330 ml.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a6a2e">
 <!-- DEPLOY STEP: troque pelos endereços absolutos do site no ar -->
-<meta property="og:title" content="Sprite LEMON-LIME · Site conceito">
+<meta property="og:title" content="Sprite LEMON-LIME · Projeto de portfólio">
 <meta property="og:description" content="Limão e lima, gelo em volta e gás por dentro.">
 <meta property="og:image" content="assets/hero-final.jpg">
 <meta property="og:url" content="">
@@ -267,7 +267,11 @@ main:focus{outline:none}
 #abrir .copy{position:relative;z-index:2}
 #bubbles{position:absolute;left:0;right:0;top:0;height:min(100%,900px);width:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 60%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 60%,transparent)}
 .endshot{position:relative;z-index:2;margin:clamp(50px,6vw,80px) auto 0;max-width:1200px;border-radius:32px;overflow:hidden;aspect-ratio:1920/1084}
-.endshot img{width:100%;height:100%;object-fit:cover}
+.endshot{aspect-ratio:1920/1080}
+.endshot .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.15 - .15*var(--e,1)))}
+.endshot .can{position:absolute;left:50%;bottom:9%;height:74%;width:auto;transform:translate(-50%,calc((1 - var(--e,1))*45%)) rotate(calc(-8deg + 8deg*var(--e,1)));opacity:calc(.2 + .8*var(--e,1));filter:drop-shadow(0 30px 40px rgba(0,25,8,.6)) drop-shadow(0 0 60px rgba(200,255,170,.25))}
+.endshot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 50% 45%,transparent 55%,rgba(0,25,8,.45))}
+@media (max-width:733px){.endshot{aspect-ratio:4/5;border-radius:24px}.endshot .can{height:70%}}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
     .endshot{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
@@ -410,7 +414,6 @@ html:not(.pin-on) .vis img:last-of-type{opacity:1;transform:none;filter:none}
       </div>
     </div>
 
-    <span class="tag">Site conceito · não é o site oficial da marca</span>
     <div class="cue" aria-hidden="true"><i></i>Role para ver</div>
     <svg class="loader" id="loader" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/><circle cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="69.1" style="stroke-dashoffset:var(--ld,69.1);transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .2s"/></svg>
   </div>
@@ -554,7 +557,7 @@ html:not(.pin-on) .vis img:last-of-type{opacity:1;transform:none;filter:none}
     <p class="hint" id="hold-hint">Segure com o mouse, o dedo ou a tecla espaço.</p>
     <div class="row" style="margin-top:28px"><a class="btn mag" href="#hero">Ver de novo</a><a class="lnk" href="#destaques">Rever os destaques</a></div>
   </div>
-  <div class="endshot"><img src="assets/hero-final.jpg" width="1920" height="1084" loading="lazy" alt="Lata de Sprite LEMON-LIME flutuando entre cubos de gelo, gotas e fatias de lima"></div>
+  <div class="endshot" id="endshot"><img class="bg" src="assets/final-cena.jpg" width="1920" height="1080" loading="lazy" alt=""><img class="can" src="assets/lata-recorte.webp" width="1000" height="1960" loading="lazy" alt="Lata de Sprite LEMON-LIME no centro de um feixe de luz verde, entre limas, gelo e respingos"></div>
 </section>
 
 </main>
@@ -563,7 +566,7 @@ html:not(.pin-on) .vis img:last-of-type{opacity:1;transform:none;filter:none}
   <div class="cols">
     <div>
       <p class="logo">Sprite</p>
-      <p>Site conceito de portfólio, sem ligação oficial com a marca.</p>
+      <p>Projeto de portfólio · Leonardo Assis, desenvolvedor web.</p>
     </div>
     <ul>
       <li><a href="#visao">Visão geral</a></li>
@@ -723,7 +726,7 @@ SIMPLE.forEach(m => m.addEventListener('change', applyHero));
 const lata = $('#lata'), canImg = $('#canbox img'), canbox = $('#canbox'), sts = $$('.st').map(el => ({ el, at: +el.dataset.at, on: null }));
 const servir = $('#servir'), steps = $$('#steps .step'), visImgs = $$('.vis img'), dots = $$('.vis .dots i');
 const copoPin = $('#copopin'), floatSecs = [...new Set($$('.float').map(f => f.closest('section')))].map(el => ({ el, top: 0, h: 0, p: null })).map(o => ({ ...o, el: o.el }));
-let lastCopo = -1;
+let lastCopo = -1, lastEnd = -1; const endshot = $('#endshot');
 let pinOn = false, geo = {}, raf = null, lastLata = -1, lastSv = -1, lastStep = -1, lastMf = -1, lastSec = null, solid = null;
 
 function measure(){
@@ -783,6 +786,10 @@ function frame(){
       st.setProperty('--z', z.toFixed(3)); st.setProperty('--zz', zz.toFixed(4));
       st.setProperty('--t', smooth(z, 0.5, 0.7).toFixed(3)); st.setProperty('--lb', smooth(z, 0.45, 0.6).toFixed(3));
       st.setProperty('--t1', smooth(z, 0.58, 0.72).toFixed(3)); st.setProperty('--t2', smooth(z, 0.64, 0.78).toFixed(3)); st.setProperty('--t3', smooth(z, 0.74, 0.88).toFixed(3)); } }
+
+  /* final: a lata sobe para o feixe de luz */
+  if (!RM.matches && endshot) { const r = endshot.getBoundingClientRect(); const e = Math.round(easeOut(clamp((vh - r.top) / (vh * 0.9), 0, 1)) * 1000) / 1000;
+    if (e !== lastEnd) { lastEnd = e; endshot.style.setProperty('--e', e); } }
 
   /* link ativo no menu */
   let cur = null; for (const l of secLinks) if (y + vh * 0.35 >= l.top) cur = l;
