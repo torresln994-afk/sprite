@@ -285,6 +285,50 @@ footer ul a:hover{color:var(--text);text-decoration:underline}
 footer p{margin:0;max-width:60ch}
 footer .legal{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 
+/* ---------- peças flutuantes com profundidade ---------- */
+.float{position:absolute;left:var(--x);top:var(--y);width:var(--w);pointer-events:none;z-index:0;opacity:.95;transform:translate3d(0,calc(var(--p,0)*var(--sp,80)*1px),0) rotate(calc(var(--r0,0)*1deg + var(--p,0)*var(--rs,20)*1deg));filter:drop-shadow(0 30px 40px rgba(0,30,10,.45)) blur(var(--bl,0px));will-change:transform}
+.float img{width:100%;height:auto;animation:bob 7s ease-in-out var(--bd,0s) infinite alternate}
+@keyframes bob{from{transform:translateY(-10px) rotate(-3deg)}to{transform:translateY(10px) rotate(3deg)}}
+#visao .pin,#lata .pin{position:relative;overflow:hidden}
+#visao .pin{position:sticky}
+.mf,#lata .top,.spec{position:relative;z-index:1}
+@media (max-width:733px){.float{width:calc(var(--w) * .6)}.float.hide-m{display:none}}
+
+/* ---------- copo em tela cheia (cena cinematográfica) ---------- */
+#copo{position:relative;height:300vh}
+#copo .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+#copo .intro{position:absolute;top:calc(52px + 8vh);left:0;right:0;text-align:center;padding:0 22px;opacity:calc(1 - var(--z,0)*2.4);transform:translateY(calc(var(--z,0)*-60px));z-index:2}
+.zf{position:relative;width:calc(44vw + 56vw*var(--zz,0));height:calc(58vh + 42vh*var(--zz,0));min-width:min(86vw,360px);border-radius:calc(32px*(1 - var(--zz,0)));overflow:hidden;margin-top:calc(16vh*(1 - var(--zz,0)));box-shadow:0 40px 120px rgba(0,25,8,calc(.5*(1 - var(--zz,0))))}
+.zf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.25 - .2*var(--z,0)));filter:brightness(calc(1 - .45*var(--t,0)))}
+.zf::before{content:"";position:absolute;inset:-20%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(calc((var(--z,0)*2 - 1)*90%));mix-blend-mode:screen}
+.zf::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 40%,rgba(0,20,8,calc(.75*var(--t,0))) 100%)}
+.zf .over{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 24px}
+.zf .over .h-xl{max-width:14ch}
+.zf .over .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.zf .over .ln span{display:block;transform:translateY(calc((1 - var(--t1,0))*110%));opacity:var(--t1,0)}
+.zf .over .ln:nth-child(2) span{transform:translateY(calc((1 - var(--t2,0))*110%));opacity:var(--t2,0)}
+.zf .over .lead{opacity:var(--t3,0);transform:translateY(calc((1 - var(--t3,0))*20px));color:#e3f3e7}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:calc(var(--lb,0)*9vh);background:#021a0b;z-index:3;transition:height .1s linear}
+.bars::before{top:0}.bars::after{bottom:0}
+
+/* ---------- segure para abrir ---------- */
+.hold{position:relative;width:132px;height:132px;border-radius:50%;border:0;margin:40px auto 0;display:grid;place-items:center;cursor:pointer;color:var(--text);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);touch-action:none;-webkit-user-select:none;user-select:none;transform:scale(calc(1 + var(--hp,0)*.1));transition:transform .25s var(--ease),background .4s,color .4s}
+.hold svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hold circle{fill:none;stroke-width:3}
+.hold .tr{stroke:rgba(255,255,255,.2)}
+.hold .pg{stroke:var(--green);stroke-linecap:round;stroke-dasharray:383;stroke-dashoffset:calc(383*(1 - var(--hp,0)))}
+.hold .lbl{font-size:13px;font-weight:600;line-height:1.25;max-width:9ch;text-align:center}
+.hold::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1.5px solid var(--green);opacity:0;animation:ping 2.6s var(--ease-out) infinite}
+@keyframes ping{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.hold.done{background:var(--green);color:#063d1c}
+.hold.done::after,.hold.busy::after{animation:none}
+.hint{font-size:13px;color:var(--muted);margin-top:14px}
+#abrir::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(255,250,210,.85),rgba(255,214,10,.25) 35%,transparent 70%);opacity:0}
+#abrir.pop::before{animation:flash 1.2s var(--ease-out)}
+#abrir.pop .copy{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+@keyframes shake{20%,80%{transform:translate3d(-3px,1px,0)}40%,60%{transform:translate3d(4px,-2px,0)}}
+
 /* ---------- cenas presas (computador) ---------- */
 @media (min-width:834px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
   html.pin-on #lata{height:260vh}
@@ -310,6 +354,7 @@ html:not(.pin-on) .vis img:last-of-type{opacity:1;transform:none;filter:none}
   .mf .w{color:var(--text)!important}
   .wave i{transform:scaleY(var(--h,.5))}
   #bubbles{display:none}
+  #copo{height:auto}#copo .pin{position:relative;height:auto;padding:120px 0;gap:30px}#copo .intro{position:relative;top:0;opacity:1;transform:none}.zf{--zz:.5;--t:1;--t1:1;--t2:1;--t3:1;margin:0}
 }
 </style>
 </head>
@@ -373,12 +418,17 @@ html:not(.pin-on) .vis img:last-of-type{opacity:1;transform:none;filter:none}
 
 <section id="visao" aria-label="Visão geral">
   <div class="pin">
+    <div class="float " style="--x:72%;--y:8%;--w:clamp(160px,20vw,300px);--sp:-220;--rs:40;--r0:-20" aria-hidden="true"><img src="assets/lima-recorte.webp" alt="" loading="lazy"></div>
+    <div class="float " style="--x:80%;--y:62%;--w:clamp(110px,12vw,190px);--sp:260;--rs:-60;--r0:15;--bd:-2s" aria-hidden="true"><img src="assets/gelo-recorte.webp" alt="" loading="lazy"></div>
+    <div class="float hide-m" style="--x:58%;--y:80%;--w:clamp(60px,6vw,96px);--sp:420;--rs:90;--r0:40;--bl:3px;--bd:-4s" aria-hidden="true"><img src="assets/gelo-recorte.webp" alt="" loading="lazy"></div>
     <p class="mf" id="mf">Limão e lima. Gelo em volta. Gás por dentro. Tudo o que importa cabe numa lata de 330 ml, e só aparece <span class="g">quando você abre.</span></p>
   </div>
 </section>
 
 <section id="lata" aria-labelledby="lata-t">
   <div class="pin">
+    <div class="float hide-m" style="--x:6%;--y:58%;--w:clamp(90px,9vw,150px);--sp:-200;--rs:50;--r0:-25;--bd:-1s" aria-hidden="true"><img src="assets/gelo-recorte.webp" alt="" loading="lazy"></div>
+    <div class="float hide-m" style="--x:84%;--y:24%;--w:clamp(110px,11vw,180px);--sp:180;--rs:-35;--r0:140;--bl:2px;--bd:-3s" aria-hidden="true"><img src="assets/lima-recorte.webp" alt="" loading="lazy"></div>
     <div class="top fx">
       <span class="eyebrow g">A lata</span>
       <h2 id="lata-t" class="h-l bt">330 ml de lemon-lime.</h2>
@@ -434,6 +484,23 @@ html:not(.pin-on) .vis img:last-of-type{opacity:1;transform:none;filter:none}
   </div>
 </section>
 
+<section id="copo" aria-labelledby="copo-t">
+  <div class="pin" id="copopin">
+    <div class="intro">
+      <span class="eyebrow g">No copo</span>
+      <h2 class="h-l">Do jeito que tem que ser.</h2>
+    </div>
+    <div class="zf">
+      <img src="assets/copo.jpg" width="896" height="1120" loading="lazy" alt="Copo alto com refrigerante cítrico, gelo e uma rodela de lima">
+      <div class="over">
+        <h2 id="copo-t" class="h-xl"><span class="ln"><span>Gelo, lima</span></span><span class="ln"><span>e muito gás.</span></span></h2>
+        <p class="lead">Copo alto, cubos grandes e uma rodela de lima por cima.</p>
+      </div>
+      <div class="bars" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="sabor" aria-labelledby="sabor-t">
   <div class="head fx">
     <h2 id="sabor-t" class="h-l bt">Lima, gelo e gás.</h2>
@@ -477,10 +544,14 @@ html:not(.pin-on) .vis img:last-of-type{opacity:1;transform:none;filter:none}
 
 <section class="sec center" id="abrir" aria-labelledby="abrir-t">
   <canvas id="bubbles" aria-hidden="true"></canvas>
+  <div class="float hide-m" style="--x:4%;--y:14%;--w:clamp(120px,13vw,210px);--sp:-160;--rs:30;--r0:-30" aria-hidden="true"><img src="assets/lima-recorte.webp" alt="" loading="lazy"></div>
+  <div class="float hide-m" style="--x:84%;--y:10%;--w:clamp(90px,9vw,150px);--sp:200;--rs:-50;--r0:20;--bd:-2s" aria-hidden="true"><img src="assets/gelo-recorte.webp" alt="" loading="lazy"></div>
   <div class="copy fx">
     <span class="eyebrow shiny g">Sprite LEMON-LIME</span>
     <h2 id="abrir-t" class="h-xl bt">Abra uma gelada.</h2>
     <p class="lead">Limão, lima, gelo e gás. O resto é com você.</p>
+    <button class="hold" id="hold" type="button" aria-describedby="hold-hint"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="tr" cx="66" cy="66" r="61"/><circle class="pg" cx="66" cy="66" r="61"/></svg><span class="lbl">Segure para abrir</span></button>
+    <p class="hint" id="hold-hint">Segure com o mouse, o dedo ou a tecla espaço.</p>
     <div class="row" style="margin-top:28px"><a class="btn mag" href="#hero">Ver de novo</a><a class="lnk" href="#destaques">Rever os destaques</a></div>
   </div>
   <div class="endshot"><img src="assets/hero-final.jpg" width="1920" height="1084" loading="lazy" alt="Lata de Sprite LEMON-LIME flutuando entre cubos de gelo, gotas e fatias de lima"></div>
@@ -582,7 +653,8 @@ const OFF = [44, 140, 76], ON = [255, 255, 255], GRN = [255, 214, 10];
 
 /* ---------- hero: vídeo guiado pela rolagem ---------- */
 const hero = $('#hero'), stage = $('#stage'), video = $('#hero-video'), loader = $('#loader');
-const VIDEO_URL = 'assets/hero-scrub.mp4', VIDEO_BYTES = 5946770;
+const VIDEOS = { desk: ['assets/hero-scrub.mp4', 2895637], mob: ['assets/hero-scrub-m.mp4', 1393171] };
+let VIDEO_URL = VIDEOS.desk[0], VIDEO_BYTES = VIDEOS.desk[1];
 const caps = $$('.cap').map((el, i, a) => ({ el, a: +el.dataset.a, b: +el.dataset.b, first: i === 0, last: i === a.length - 1, o: -1, y: null, live: null }));
 let scrub = false, simple = null, loaded = false, seekBusy = false, pending = null, moved = null;
 let target = 0, shown = 0, heroRaf = null, hLast = 0;
@@ -598,7 +670,7 @@ function onReady(){ stage.classList.add('ready'); if (scrub) { shown = target = 
 function playLoop(){ if (RM.matches || !video.duration) return; video.loop = true; const p = video.play(); if (p) p.catch(() => {}); }
 
 async function loadVideo(){
-  if (loaded) return; loaded = true;
+  if (loaded) return; loaded = true; [VIDEO_URL, VIDEO_BYTES] = simple ? VIDEOS.mob : VIDEOS.desk;
   if (location.protocol !== 'file:') {
     try {
       const ctrl = new AbortController(); let wd = setTimeout(() => ctrl.abort(), 20000);
@@ -650,6 +722,8 @@ SIMPLE.forEach(m => m.addEventListener('change', applyHero));
 /* ---------- cenas ---------- */
 const lata = $('#lata'), canImg = $('#canbox img'), canbox = $('#canbox'), sts = $$('.st').map(el => ({ el, at: +el.dataset.at, on: null }));
 const servir = $('#servir'), steps = $$('#steps .step'), visImgs = $$('.vis img'), dots = $$('.vis .dots i');
+const copoPin = $('#copopin'), floatSecs = [...new Set($$('.float').map(f => f.closest('section')))].map(el => ({ el, top: 0, h: 0, p: null })).map(o => ({ ...o, el: o.el }));
+let lastCopo = -1;
 let pinOn = false, geo = {}, raf = null, lastLata = -1, lastSv = -1, lastStep = -1, lastMf = -1, lastSec = null, solid = null;
 
 function measure(){
@@ -658,6 +732,8 @@ function measure(){
   geo.lTop = top(lata); geo.lH = lata.offsetHeight;
   geo.sTop = top(servir); geo.sH = servir.offsetHeight;
   secLinks.forEach(l => { l.top = top(l.el); });
+  geo.cTop = top($('#copo')); geo.cH = $('#copo').offsetHeight;
+  floatSecs.forEach(f => { f.top = top(f.el); f.h = f.el.offsetHeight; f.p = null; }); lastCopo = -1;
   lastLata = lastSv = lastStep = lastMf = -1; lastSec = null;
 }
 function applyPin(){
@@ -695,6 +771,18 @@ function frame(){
         visImgs.forEach((im, i) => im.classList.toggle('on', i === k));
         dots.forEach((d, i) => d.classList.toggle('on', i === k)); } }
   }
+
+  /* peças flutuantes: profundidade pela rolagem */
+  if (!RM.matches) for (const f of floatSecs) { if (y + vh < f.top - 200 || y > f.top + f.h + 200) continue;
+    const p = Math.round(clamp((f.top + f.h / 2 - (y + vh / 2)) / vh, -2.5, 2.5) * 500) / 500;
+    if (p !== f.p) { f.p = p; f.el.style.setProperty('--p', p); } }
+
+  /* copo: cresce até a tela cheia, a luz passa e o texto entra */
+  if (!RM.matches) { const z = clamp((y - geo.cTop) / Math.max(1, geo.cH - vh), 0, 1), zr = Math.round(z * 1000);
+    if (zr !== lastCopo) { lastCopo = zr; const st = copoPin.style, zz = easeOut(smooth(z, 0, 0.55));
+      st.setProperty('--z', z.toFixed(3)); st.setProperty('--zz', zz.toFixed(4));
+      st.setProperty('--t', smooth(z, 0.5, 0.7).toFixed(3)); st.setProperty('--lb', smooth(z, 0.45, 0.6).toFixed(3));
+      st.setProperty('--t1', smooth(z, 0.58, 0.72).toFixed(3)); st.setProperty('--t2', smooth(z, 0.64, 0.78).toFixed(3)); st.setProperty('--t3', smooth(z, 0.74, 0.88).toFixed(3)); } }
 
   /* link ativo no menu */
   let cur = null; for (const l of secLinks) if (y + vh * 0.35 >= l.top) cur = l;
@@ -738,6 +826,7 @@ $$('.mag').forEach(el => {
   el.addEventListener('pointerleave', () => { el.style.translate = ''; });
 });
 
+let bubbleBoost = 1;
 /* ---------- bolhas que fogem do mouse (estilo Particles) ---------- */
 (() => {
   const cv = $('#bubbles'), sec = $('#abrir'), ctx = cv.getContext('2d');
@@ -748,10 +837,10 @@ $$('.mag').forEach(el => {
     const n = Math.round(clamp(W * H / 14000, 24, 90)); B.length = 0;
     for (let i = 0; i < n; i++) B.push({ x: rnd() * W, y: rnd() * H, r: 1.5 + Math.pow(rnd(), 2.2) * 9, v: 18 + rnd() * 46, ph: rnd() * 6.28, dx: 0, dy: 0 }); }
   function draw(now){
-    const dt = Math.min(50, now - (last || now)) / 1000; last = now;
+    const dt = Math.min(50, now - (last || now)) / 1000; last = now; bubbleBoost += (1 - bubbleBoost) * Math.min(1, dt * 0.9);
     ctx.clearRect(0, 0, W, H);
     for (const b of B) {
-      b.y -= b.v * dt; b.ph += dt * 1.6; if (b.y < -20) { b.y = H + 20; b.x = rnd() * W; }
+      b.y -= b.v * dt * bubbleBoost; b.ph += dt * 1.6; if (b.y < -20) { b.y = H + 20; b.x = rnd() * W; }
       const ddx = b.x + b.dx - mx, ddy = b.y + b.dy - my, d = Math.hypot(ddx, ddy), R = 140;
       if (d < R && d > 0.1) { const f = (1 - d / R) * 2.4; b.dx += ddx / d * f; b.dy += ddy / d * f; }
       b.dx *= 0.94; b.dy *= 0.94;
@@ -769,6 +858,30 @@ $$('.mag').forEach(el => {
 })();
 
 /* ---------- galeria ---------- */
+/* ---------- segure para abrir ---------- */
+(() => {
+  const btn = $('#hold'), lbl = btn.querySelector('.lbl'), sec = $('#abrir');
+  let hp = 0, holding = false, id = null, last = 0, opened = false;
+  const set = () => btn.style.setProperty('--hp', hp.toFixed(3));
+  function open(){ opened = true; holding = false; hp = 1; set(); btn.classList.add('done'); btn.classList.remove('busy'); lbl.textContent = 'Aberta. Toque para fechar';
+    bubbleBoost = 9; sec.classList.remove('pop'); void sec.offsetWidth; sec.classList.add('pop'); if (navigator.vibrate) navigator.vibrate(30); }
+  function tick(now){ const dt = Math.min(64, now - (last || now)) / 1000; last = now;
+    if (holding && !opened) hp = Math.min(1, hp + dt / 1.3); else if (!opened) hp = Math.max(0, hp - dt * 1.6);
+    set(); if (!opened) bubbleBoost = Math.max(bubbleBoost, 1 + hp * 3.5);
+    if (hp >= 1 && !opened) open();
+    id = (holding || (!opened && hp > 0)) ? requestAnimationFrame(tick) : (last = 0, null); }
+  const start = e => { if (opened) return; if (e) e.preventDefault(); holding = true; btn.classList.add('busy'); if (id === null) id = requestAnimationFrame(tick); };
+  const end = () => { holding = false; if (!opened) btn.classList.remove('busy'); if (id === null && !opened) id = requestAnimationFrame(tick); };
+  btn.addEventListener('pointerdown', e => { btn.setPointerCapture(e.pointerId); start(e); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => btn.addEventListener(t, end));
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); if (opened) return reset(); start(); } });
+  btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') end(); });
+  function reset(){ opened = false; hp = 0; set(); btn.classList.remove('done', 'busy'); lbl.textContent = 'Segure para abrir'; sec.classList.remove('pop'); }
+  btn.addEventListener('click', () => { if (opened && !holding && hp >= 1 && btn.dataset.armed) { reset(); delete btn.dataset.armed; return; }
+    if (opened) { btn.dataset.armed = '1'; return; } if (RM.matches) open(); });
+})();
+
 const gal = $('#gal'), gp = $('#gprev'), gn = $('#gnext'), gbar = $('#gbar');
 const gstep = () => { const c = gal.querySelector('.card'); return c ? c.offsetWidth + 20 : 300; };
 gp.addEventListener('click', () => gal.scrollBy({ left: -gstep(), behavior: RM.matches ? 'auto' : 'smooth' }));
